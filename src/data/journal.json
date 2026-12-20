@@ -1,9 +1,26 @@
 [
   {
+    "id": "6b279bc6fd89780001d93c79",
+    "title": "從硬體工程師到 Internet Governance 網路治理：我的 APSIG 2026 之旅",
+    "url": "https://vocus.cc/article/6b279bc6fd89780001d93c79",
+    "date": "2026-12-20T10:19:23.563Z",
+    "cover": "https://images.vocus.cc/87be1c21-5094-427f-86c2-b9d0b7b48fc8.jpg",
+    "excerpt": "我們每天都在用網路，卻很少想過一個問題：網路到底是誰在管？ 今年 11 月底到 12 月初，我以 fellow的身份參加了在台北舉辦的 APSIG 2026。這篇想記錄我在這四天看到、聽到，還有被問到的事。"
+  },
+  {
+    "id": "6adf180cfd897800010f31ed",
+    "title": "在 Amazon 實習一年，我的工作心得",
+    "url": "https://vocus.cc/article/6adf180cfd897800010f31ed",
+    "date": "2026-10-26T09:34:26.556Z",
+    "cover": "https://images.vocus.cc/558b257f-09e2-4c18-a12b-ed40293d5d3e.png",
+    "excerpt": "我曾在亞馬遜台灣當了一年硬體實習生。這篇不聊技術，記錄我自己看到的外商日常：不固定的上班時間、跟美國開會的英文、連假前還要開的會、公司的福利，還有在一個很大的地方，要自己去爭取學習機會的感想。"
+  },
+  {
     "id": "6ac27edafd89780001ca4b9c",
     "title": "Hi，我是 Flora｜一名外商工程師的日常筆記",
     "url": "https://vocus.cc/article/6ac27edafd89780001ca4b9c",
     "date": "2026-10-05T11:00:28.678Z",
-    "cover": "https://images.vocus.cc/662be494-1320-4ad6-af3b-af1aada340c2.png"
+    "cover": "https://images.vocus.cc/662be494-1320-4ad6-af3b-af1aada340c2.png",
+    "excerpt": "Hi，我是 Flora，一名硬體工程師。我開了「工程師的日常筆記」，想把在外商工作、面試、做個人網站和經營 LinkedIn 的經歷慢慢記下來，也和同樣在摸索的你交流。"
   }
 ]

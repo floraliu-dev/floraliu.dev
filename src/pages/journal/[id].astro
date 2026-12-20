@@ -1,0 +1,85 @@
+---
+/* One page per vocus post, at /journal/<vocus id>. The post itself stays on
+   vocus; this page is the address to share (on LinkedIn, say), so the link
+   preview shows the post's cover under floraliu.dev and the visit passes
+   through this site on its way to vocus. Built from src/data/journal.json,
+   so a new post gets its page with the next daily build.
+   noindex: the page is a pointer, and the post's text lives on vocus. */
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import posts from '../../data/journal.json';
+
+export function getStaticPaths() {
+  return posts.map((post) => ({ params: { id: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const day = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Taipei' }).format(new Date(post.date));
+---
+
+<Base
+  title={post.title}
+  description={post.excerpt || post.title}
+  lang="zh"
+  noindex
+  social={post.cover ? { image: post.cover, alt: post.title } : undefined}
+>
+  <article class="shell shell--read post">
+    <p class="post__back"><a href="/journal">← Journal</a></p>
+    <p class="num post__date"><time datetime={day}>{day}</time></p>
+    <h1 class="page-title post__title">{post.title}</h1>
+    {post.excerpt && <p class="post__excerpt">{post.excerpt}</p>}
+    <p class="post__cta">
+      <a class="post__read" href={post.url}>在 Vocus 閱讀全文&nbsp;↗</a>
+    </p>
+    {
+      post.cover && (
+        <Image class="post__cover" src={post.cover} alt="" inferSize width={1200} format="webp" quality={80} />
+      )
+    }
+  </article>
+</Base>
+
+<style>
+  .post__back {
+    margin: 0 0 1.5rem;
+    font-size: var(--fs-meta);
+  }
+
+  .post__date {
+    margin: 0 0 0.5rem;
+    color: var(--ink-muted);
+  }
+
+  .post__title {
+    line-height: 1.3;
+  }
+
+  .post__cover {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 1.75rem 0;
+    border-radius: var(--radius);
+    border: 1px solid var(--rule);
+  }
+
+  .post__excerpt {
+    font-size: var(--fs-lede);
+    line-height: 1.8;
+  }
+
+  .post__read {
+    display: inline-block;
+    padding: 0.75rem 1.25rem;
+    border-radius: var(--radius);
+    background: var(--accent);
+    color: var(--paper);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .post__read:hover {
+    filter: brightness(1.1);
+  }
+</style>
