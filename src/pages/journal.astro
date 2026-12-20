@@ -42,7 +42,8 @@ const day = (iso: string) =>
       ) : (
         <ul class="list-plain entries">
           {posts.map((post) => (
-            <li>
+            // id: /journal#<vocus id> links to one post on this list.
+            <li id={post.id}>
               <a class="entry" href={post.url} hreflang="zh-Hant">
                 {post.cover && (
                   <Image class="entry__cover" src={post.cover} alt="" inferSize width={400} height={400} fit="cover" position="center" format="webp" quality={80} />
@@ -178,7 +179,13 @@ const day = (iso: string) =>
     min-width: 0;
   }
 
+  /* The sticky masthead would cover a post reached by /journal#<id>. */
+  .entries li {
+    scroll-margin-top: 6rem;
+  }
+
   .entry__title {
+    text-wrap: pretty;
     font-size: 1.25rem;
     font-weight: 600;
     line-height: 1.45;
