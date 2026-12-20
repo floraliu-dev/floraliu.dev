@@ -41,10 +41,6 @@ async function fetchAll() {
         url: `https://vocus.cc/article/${item.contentId}`,
         date: item.publishAt,
         cover: a.noThumbnailImage ? null : (a.thumbnailUrl ?? null),
-        // The post's opening lines, for its /journal/<id> page and link
-        // preview. vocus's abstract runs into the first heading (▍), so it
-        // stops there.
-        excerpt: (a.abstract ?? '').split('▍')[0].replace(/\s+/g, ' ').trim(),
       });
     }
     if (contents.length < PAGE_SIZE || page * PAGE_SIZE >= count) break;

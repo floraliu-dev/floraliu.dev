@@ -50,7 +50,7 @@ and are not covered by that license.
 | `src/layouts/`          | `Base.astro` (shell, head, nav) and `Essay.astro` (the numbered essays). |
 | `src/components/`       | `Figure` (captioned figures) and `DraftNote` (dev-only placeholders).    |
 | `src/lib/`              | Shared logic: URL shape (`url.ts`) and sitemap dates (`lastmod.ts`).     |
-| `src/data/journal.json` | Vocus posts listed on `/journal`, each with a shareable `/journal/<id>` page (cover preview, link to Vocus), refreshed by `scripts/fetch-journal.mjs` before each build. |
+| `src/data/journal.json` | Vocus posts listed on `/journal`, refreshed by `scripts/fetch-journal.mjs` before each build. |
 | `src/styles/global.css` | Design tokens and shared element styles.                                |
 | `scripts/`              | Build checks run in CI, and the vocus fetch for `/journal`.             |
 | `tools/`                | `site_chart_style.py`, so exported matplotlib charts match the site.     |
